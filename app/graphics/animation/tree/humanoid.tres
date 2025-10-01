@@ -1,0 +1,69 @@
+[gd_resource type="AnimationNodeBlendTree" load_steps=11 format=3 uid="uid://c342pofttdnf6"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_puk2c"]
+resource_local_to_scene = true
+animation = &"humanoid/attack"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_puk2c"]
+resource_local_to_scene = true
+fadein_time = 0.25
+fadeout_time = 0.25
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_2wcbw"]
+resource_local_to_scene = true
+filter_enabled = true
+filters = ["%GeneralSkeleton:Hips", "%GeneralSkeleton:LeftFoot", "%GeneralSkeleton:LeftLowerLeg", "%GeneralSkeleton:LeftToes", "%GeneralSkeleton:LeftUpperLeg", "%GeneralSkeleton:RightFoot", "%GeneralSkeleton:RightLowerLeg", "%GeneralSkeleton:RightToes", "%GeneralSkeleton:RightUpperLeg"]
+fadein_time = 0.25
+fadeout_time = 0.25
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_puk2c"]
+resource_local_to_scene = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0yqcx"]
+resource_local_to_scene = true
+animation = &"humanoid/walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n06g8"]
+resource_local_to_scene = true
+animation = &"humanoid/stun"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_0yqcx"]
+resource_local_to_scene = true
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_2wcbw"]
+resource_local_to_scene = true
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_vvdw6"]
+resource_local_to_scene = true
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_7nvff"]
+resource_local_to_scene = true
+filter_enabled = true
+filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftShoulder", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:Spine", "%GeneralSkeleton:UpperChest"]
+fadein_time = 0.25
+fadeout_time = 0.25
+
+[resource]
+resource_local_to_scene = true
+nodes/extra/node = SubResource("AnimationNodeAnimation_puk2c")
+nodes/extra/position = Vector2(-480, 360)
+nodes/full/node = SubResource("AnimationNodeOneShot_puk2c")
+nodes/full/position = Vector2(10, -200)
+nodes/lower/node = SubResource("AnimationNodeOneShot_2wcbw")
+nodes/lower/position = Vector2(20, 390)
+nodes/main/node = SubResource("AnimationNodeBlend2_puk2c")
+nodes/main/position = Vector2(-370, -30)
+nodes/main_0/node = SubResource("AnimationNodeAnimation_0yqcx")
+nodes/main_0/position = Vector2(-790, -70)
+nodes/main_1/node = SubResource("AnimationNodeAnimation_n06g8")
+nodes/main_1/position = Vector2(-800, 110)
+nodes/output/position = Vector2(360, 180)
+nodes/seek_extra/node = SubResource("AnimationNodeTimeSeek_0yqcx")
+nodes/seek_extra/position = Vector2(-220, 310)
+nodes/seek_main_0/node = SubResource("AnimationNodeTimeSeek_2wcbw")
+nodes/seek_main_0/position = Vector2(-590, -80)
+nodes/seek_main_1/node = SubResource("AnimationNodeTimeSeek_vvdw6")
+nodes/seek_main_1/position = Vector2(-600, 100)
+nodes/upper/node = SubResource("AnimationNodeOneShot_7nvff")
+nodes/upper/position = Vector2(10, 90)
+node_connections = [&"main", 0, &"seek_main_0", &"main", 1, &"seek_main_1", &"output", 0, &"upper", &"seek_extra", 0, &"extra", &"seek_main_0", 0, &"main_0", &"seek_main_1", 0, &"main_1", &"upper", 0, &"main", &"upper", 1, &"seek_extra"]

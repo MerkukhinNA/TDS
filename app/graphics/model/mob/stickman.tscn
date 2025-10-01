@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3 uid="uid://cj00otw6fqhfq"]
+
+[ext_resource type="PackedScene" uid="uid://ccxxmxj7ayisq" path="res://app/graphics/source/model/stickman.fbx" id="1_xwbjw"]
+[ext_resource type="AnimationLibrary" uid="uid://clcgeb3k4db72" path="res://app/graphics/animation/library/humanoid.res" id="2_1m766"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://c342pofttdnf6" path="res://app/graphics/animation/tree/humanoid.tres" id="3_1m766"]
+
+[node name="stickman" instance=ExtResource("1_xwbjw")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+
+[node name="GeneralSkeleton" parent="." index="0"]
+bones/1/position = Vector3(-0.00598912, 0.342967, 0.00897911)
+bones/1/rotation = Quaternion(-0.0145271, -0.0710384, -0.0243121, 0.997072)
+bones/2/rotation = Quaternion(0.0207515, -0.00613142, 0.0148333, 0.999656)
+bones/3/rotation = Quaternion(0.0650032, -0.0110547, 0.0121979, 0.997749)
+bones/4/rotation = Quaternion(-0.0330463, -0.00146306, -0.00413609, 0.999444)
+bones/5/rotation = Quaternion(-0.0514323, 0.0281269, -0.0222935, 0.998031)
+bones/6/rotation = Quaternion(-0.195972, 0.121985, -0.0351994, 0.972356)
+bones/10/rotation = Quaternion(0.568558, 0.424915, 0.524484, -0.470219)
+bones/11/rotation = Quaternion(0.189996, 0.875496, -0.442399, -0.0411368)
+bones/12/rotation = Quaternion(0.474221, -0.524513, 0.474222, 0.524513)
+bones/29/rotation = Quaternion(0.515128, -0.461674, -0.571011, -0.442094)
+bones/30/rotation = Quaternion(-0.202949, 0.842413, -0.49791, -0.0351961)
+bones/31/rotation = Quaternion(0.49236, 0.507524, -0.492361, 0.507524)
+bones/48/rotation = Quaternion(0.0850948, 0.0010205, 0.993833, -0.0710852)
+bones/49/rotation = Quaternion(-0.015669, 0.957248, -0.285391, 0.0445241)
+bones/50/rotation = Quaternion(-0.055744, 0.502247, -0.859786, 0.0735427)
+bones/51/rotation = Quaternion(-7.90253e-09, 0.999992, 0.00395602, -4.4781e-08)
+bones/52/rotation = Quaternion(-0.106154, -0.0340228, 0.991528, 0.0666807)
+bones/53/rotation = Quaternion(-0.0151741, 0.989742, -0.140753, 0.0192144)
+bones/54/rotation = Quaternion(0.0695109, 0.605397, -0.790439, -0.0622107)
+bones/55/rotation = Quaternion(-2.57464e-05, 0.999974, 0.00547656, 0.00470749)
+
+[node name="OriginalSkeleton" parent="GeneralSkeleton/RetargetModifier3D" index="0"]
+bones/2/position = Vector3(0, 0.0645086, 8.67362e-19)
+bones/8/position = Vector3(-1.73472e-18, 0.0755778, -1.11022e-16)
+bones/9/position = Vector3(-1.38778e-17, 0.125396, 0)
+bones/10/position = Vector3(-2.42861e-17, 0.10953, -1.11022e-16)
+bones/10/rotation = Quaternion(2.77691e-17, -3.9465e-17, -1.03216e-16, 1)
+bones/12/position = Vector3(4.33681e-19, 0.0755778, 0)
+bones/13/position = Vector3(-1.79978e-17, 0.125375, 1.11022e-16)
+bones/14/position = Vector3(0, 0.109518, 1.11022e-16)
+bones/14/rotation = Quaternion(2.49949e-16, 0, -1.73472e-18, 1)
+bones/16/position = Vector3(-2.77556e-17, 0.14587, 0)
+bones/17/position = Vector3(1.38778e-17, 0.114115, 3.46945e-18)
+bones/18/position = Vector3(0, 0.115699, 1.38778e-17)
+bones/21/position = Vector3(-1.38778e-17, 0.145935, -1.73472e-18)
+bones/22/position = Vector3(-1.38778e-17, 0.113978, 1.04083e-17)
+bones/23/position = Vector3(0, 0.115903, 6.93889e-18)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1"]
+libraries = {
+&"humanoid": ExtResource("2_1m766")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2"]
+tree_root = ExtResource("3_1m766")
+anim_player = NodePath("../AnimationPlayer")
+parameters/full/active = false
+parameters/full/internal_active = false
+parameters/full/request = 0
+parameters/lower/active = false
+parameters/lower/internal_active = false
+parameters/lower/request = 0
+parameters/main/blend_amount = 0
+parameters/seek_extra/seek_request = -1.0
+parameters/seek_main_0/seek_request = -1.0
+parameters/seek_main_1/seek_request = -1.0
+parameters/upper/active = false
+parameters/upper/internal_active = false
+parameters/upper/request = 0

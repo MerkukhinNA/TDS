@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3 uid="uid://dhj2ibhccsv4k"]
+
+[ext_resource type="Script" uid="uid://b8atc45me7hsf" path="res://app/entity/game/game.gd" id="1_oftcy"]
+[ext_resource type="PackedScene" uid="uid://dhcdo0u2ss3e1" path="res://app/entity/level/level_1.tscn" id="2_6aocr"]
+[ext_resource type="PackedScene" uid="uid://v48adq3kupl2" path="res://app/entity/mob/player/player.tscn" id="3_afrwo"]
+[ext_resource type="PackedScene" uid="uid://b4xl075nv5pko" path="res://app/test/tester.tscn" id="5_g2640"]
+[ext_resource type="PackedScene" uid="uid://qqsxdbhuqn8i" path="res://app/entity/camera/camera.tscn" id="6_jwrtx"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_oftcy")
+
+[node name="CameraHolder" type="Node3D" parent="."]
+
+[node name="Camera" parent="CameraHolder" instance=ExtResource("6_jwrtx")]
+transform = Transform3D(1, 0, 0, 0, 0.865116, 0.501571, 0, -0.501571, 0.865116, 0.575928, 11.1425, 20.3322)
+size = 10.0
+
+[node name="Level1" parent="." instance=ExtResource("2_6aocr")]
+
+[node name="Tester" parent="." instance=ExtResource("5_g2640")]
+
+[node name="Player" parent="." instance=ExtResource("3_afrwo")]

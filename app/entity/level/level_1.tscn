@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhcdo0u2ss3e1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_owc75"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_knpqd"]
+size = Vector3(5, 5, 5)
+
+[node name="Level1" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.65, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+shape = SubResource("BoxShape3D_owc75")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+mesh = SubResource("BoxMesh_knpqd")
+skeleton = NodePath("../..")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.271864, -0.905445, 0.325976, 0.144267, 0.373253, 0.916444, -0.951461, -0.202121, 0.232099, 0, 0, 0)
